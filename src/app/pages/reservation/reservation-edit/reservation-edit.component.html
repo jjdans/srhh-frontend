@@ -1,0 +1,140 @@
+<p class="title-page">Datos de la reserva</p>
+<form [formGroup]="form" (submit)="operate()" #frmReservation="ngForm">
+  <div class="example-container">
+    <div [hidden]="true">
+      <mat-form-field>
+        <mat-label>ID</mat-label>
+        <input matInput placeholder="ID" formControlName="id">
+      </mat-form-field>
+    </div>
+
+    <mat-form-field>
+      <mat-label>Buscar cliente</mat-label>
+      <input type="text" placeholder="Favor de escribir algún texto" matInput [formControl]="customerControl"
+        [matAutocomplete]="autoCustomer" />
+      <mat-autocomplete autoActiveFirstOption #autoCustomer="matAutocomplete" [displayWith]="showCustomer" (optionSelected)="selectedCustomer($event)">
+        @for (customer of customerFiltered$ | async; track $index) {
+          <mat-option [value]="customer">
+            {{ customer.firstName }} {{ customer.lastName }} |
+            <small>DNI: {{ customer.dni }}</small> |
+          </mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+
+    <fieldset>
+      <legend>Datos del cliente</legend>
+      <div fxLayout="row" fxLayout.sm="column" fxLayoutWrap fxLayoutGap="0.5%">
+        <mat-form-field class="example-full-width">
+          <mat-label>Nombre</mat-label>
+          <input matInput placeholder="Nombre" formControlName="firstName" [readonly]="customer != null">
+          @if (f['firstName'].errors?.['required'] && f['firstName'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['firstName'].errors?.['minlength'] && f['firstName'].touched){
+            <small class="invalid">La longitud mínima es 1</small>
+          }
+          @if (f['firstName'].errors?.['maxlength'] && f['firstName'].touched){
+            <small class="invalid">La longitud máxima es 70</small>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+          <mat-label>Apellidos</mat-label>
+          <input matInput placeholder="Apellidos" formControlName="lastName" [readonly]="customer != null">
+          @if (f['lastName'].errors?.['required'] && f['lastName'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['lastName'].errors?.['minlength'] && f['lastName'].touched){
+            <small class="invalid">La longitud mínima es 1</small>
+          }
+          @if (f['lastName'].errors?.['maxlength'] && f['lastName'].touched){
+            <small class="invalid">La longitud máxima es 70</small>
+          }
+        </mat-form-field>
+      </div>
+      <div fxLayout="row" fxLayout.sm="column" fxLayoutWrap fxLayoutGap="0.5%">
+        <mat-form-field class="example-full-width">
+          <mat-label>DNI</mat-label>
+          <input matInput placeholder="DNI" formControlName="dni" [readonly]="customer != null">
+          @if (f['dni'].errors?.['required'] && f['dni'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['dni'].errors?.['minlength'] && f['dni'].touched){
+            <small class="invalid">La longitud mínima es 5</small>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+          <mat-label>Teléfono</mat-label>
+          <input matInput placeholder="Teléfono" formControlName="phone" [readonly]="customer != null">
+          @if (f['phone'].errors?.['required'] && f['phone'].touched){
+            <small class="invalid">Obligatorio </small>
+          }
+          @if (f['phone'].errors?.['minlength'] && f['phone'].touched){
+            <small class="invalid">La longitud mínima es 6 </small>
+          }
+          @if (f['phone'].errors?.['maxlength'] && f['phone'].touched){
+            <small class="invalid">La longitud máxima es 15 </small>
+          }
+          @if (f['phone'].errors?.['pattern'] && f['phone'].touched) {
+            <small class="invalid">Número de teléfono no válido </small>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+          <mat-label>Correo electrónico</mat-label>
+          <input matInput placeholder="Correo" formControlName="email" [readonly]="customer != null">
+          @if (f['email'].errors?.['required'] && f['email'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['email'].errors?.['email'] && f['email'].touched){
+            <small class="invalid">Correo electrónico no válido</small>
+          }
+        </mat-form-field>
+      </div>
+    </fieldset>
+
+    <mat-form-field>
+      <mat-label>Seleccione la habitación</mat-label>
+      <mat-select formControlName="room" [compareWith]="compareRoom">
+        @for (room of rooms$ | async; track $index) {
+          <mat-option [value]="room">{{ room.roomType.name }} #{{ room.number }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="date-range">
+      <mat-label>Rango de fecha de la reservación</mat-label>
+      <mat-date-range-input [rangePicker]="picker">
+          <input matStartDate [min]="currentDate" placeholder="Fecha de entrada" formControlName="checkInDate" readonly>
+          <input matEndDate placeholder="Fecha de salida" formControlName="checkOutDate" readonly>
+      </mat-date-range-input>
+      <mat-hint>DD/MM/YYYY – DD/MM/YYYY</mat-hint>
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-date-range-picker #picker></mat-date-range-picker>
+      @if (f['checkInDate'].errors?.['required'] && f['checkInDate'].touched){
+        <small class="invalid">Fecha de entrada obligatoria</small>
+      }
+      @if (f['checkOutDate'].errors?.['required'] && f['checkInDate'].touched){
+        <small class="invalid"> Fecha de salida obligatoria</small>
+      }
+      @if (form.get('checkInDate')?.hasError('pastDate')){
+        <small class="invalid">La fecha de entrada no puede ser anterior a hoy</small>
+      }
+      @if (form.hasError('invalidRange')){
+        <small class="invalid">La fecha de salida debe ser igual o posterior a la fecha de entrada</small>
+      }
+    </mat-form-field>
+  </div>
+
+  <button mat-flat-button type="submit" [disabled]="frmReservation.invalid">
+    <span>OK</span>
+    <mat-icon>done</mat-icon>
+  </button>
+
+  <button mat-flat-button class="cancel-button" type="button" routerLink="/pages/reservation" (click)="cancel()">
+    <span>Cancel</span>
+    <mat-icon>cancel</mat-icon>
+  </button>
+</form>

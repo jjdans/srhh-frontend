@@ -1,0 +1,38 @@
+.example-container {
+  display: flex;
+  flex-direction:  column;
+}
+
+.example-container>* {
+  width: 100%;
+}
+
+.invalid {
+  color: red;
+}
+
+.cancel-button {
+  background-color: red !important;
+  color: white;
+  margin-left: 8px;
+}
+
+.title-page {
+  margin-left: 15px;
+  color: #005e31;
+  font-size: 18px;
+}
+
+fieldset {
+  width: 98% !important;
+  margin-bottom: 20px;
+  padding-top: 20px;
+}
+
+.example-full-width {
+  width: 100%;
+}
+
+.date-range {
+  margin-bottom: 20px;
+}

@@ -1,0 +1,107 @@
+<mat-dialog-content>
+  <mat-toolbar><span>Cliente</span></mat-toolbar>
+    <form [formGroup]="form" (submit)="operate()" #frmRoomType="ngForm">
+      <div class="example-container">
+        <div [hidden]="true">
+          <mat-form-field>
+            <mat-label>ID</mat-label>
+            <input matInput placeholder="ID" formControlName="id">
+          </mat-form-field>
+        </div>
+
+        <mat-form-field>
+          <mat-label>Nombre</mat-label>
+          <input matInput placeholder="Nombre" formControlName="firstName">
+          @if (f['firstName'].errors?.['required'] && f['firstName'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['firstName'].errors?.['minlength'] && f['firstName'].touched){
+            <small class="invalid">La longitud mínima es 1</small>
+          }
+          @if (f['firstName'].errors?.['maxlength'] && f['firstName'].touched){
+            <small class="invalid">La longitud máxima es 70</small>
+          }
+          @if (f['firstName'].errors?.['backend']){
+            <small class="invalid">{{ f['firstName'].getError('backend') }}</small>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Apellidos</mat-label>
+          <input matInput placeholder="Apellidos" formControlName="lastName">
+          @if (f['lastName'].errors?.['required'] && f['lastName'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['lastName'].errors?.['minlength'] && f['lastName'].touched){
+            <small class="invalid">La longitud mínima es 1</small>
+          }
+          @if (f['lastName'].errors?.['maxlength'] && f['lastName'].touched){
+            <small class="invalid">La longitud máxima es 70</small>
+          }
+          @if (f['lastName'].errors?.['backend']){
+            <small class="invalid">{{ f['lastName'].getError('backend') }}</small>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>DNI</mat-label>
+          <input matInput placeholder="DNI" formControlName="dni">
+          @if (f['dni'].errors?.['required'] && f['dni'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['dni'].errors?.['minlength'] && f['dni'].touched){
+            <small class="invalid">La longitud mínima es 5</small>
+          }
+          @if (f['dni'].errors?.['backend']){
+            <small class="invalid">{{ f['dni'].getError('backend') }}</small>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Teléfono</mat-label>
+          <input matInput placeholder="Teléfono" formControlName="phone">
+          @if (f['phone'].errors?.['required'] && f['phone'].touched){
+            <small class="invalid">Obligatorio </small>
+          }
+          @if (f['phone'].errors?.['minlength'] && f['phone'].touched){
+            <small class="invalid">La longitud mínima es 6 </small>
+          }
+          @if (f['phone'].errors?.['maxlength'] && f['phone'].touched){
+            <small class="invalid">La longitud máxima es 15 </small>
+          }
+          @if (f['phone'].errors?.['pattern'] && f['phone'].touched) {
+            <small class="invalid">Número de teléfono no válido </small>
+          }
+          @if (f['phone'].errors?.['backend']){
+            <small class="invalid">{{ f['phone'].getError('backend') }}</small>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Correo electrónico</mat-label>
+          <input matInput placeholder="Correo" formControlName="email">
+          @if (f['email'].errors?.['required'] && f['email'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['email'].errors?.['email'] && f['email'].touched){
+            <small class="invalid">Correo electrónico no válido</small>
+          }
+          @if (f['email'].errors?.['backend']){
+            <small class="invalid">{{ f['email'].getError('backend') }}</small>
+          }
+        </mat-form-field>
+
+      </div>
+      <div class="example-button-row">
+        <button mat-flat-button style="margin-right: 8px;" type="submit" [disabled]="frmRoomType.invalid">
+          <span>OK</span>
+          <mat-icon>done</mat-icon>
+        </button>
+
+        <button mat-flat-button class="cancel-button" type="button" (click)="close()">
+          <span>Cancelar</span>
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </div>
+    </form>
+</mat-dialog-content>

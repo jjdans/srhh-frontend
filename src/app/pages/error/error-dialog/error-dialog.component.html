@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>{{ data.message }}</h2>
+<mat-dialog-content>
+  <p>Detalles:</p>
+  <ul>
+    @for (error of data.errors; track $index) {
+      <li>{{ error }}</li>
+    }
+  </ul>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton [mat-dialog-close]="true">Cerrar</button>
+</mat-dialog-actions>

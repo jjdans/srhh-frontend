@@ -1,0 +1,60 @@
+<router-outlet></router-outlet>
+<div [ngClass]="{'elementHide': isShowForm}">
+  <p class="title-page">Listado de reservaciones</p>
+  <mat-form-field>
+    <mat-label>Filtro</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Favor de escribir algún texto" #input>
+  </mat-form-field>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+      <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="customer">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Cliente </th>
+      <td mat-cell *matCellDef="let element"> {{element.customer.firstName}} {{element.customer.lastName}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="room">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Habitación </th>
+      <td mat-cell *matCellDef="let element"> {{element.room.roomType.name }} #{{element.room.number}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="checkInDate">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Fecha de entrada </th>
+      <td mat-cell *matCellDef="let element"> {{element.checkInDate | date: 'dd-MM-yyyy'}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="checkOutDate">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Fecha de salida </th>
+      <td mat-cell *matCellDef="let element"> {{element.checkOutDate | date: 'dd-MM-yyyy'}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let element">
+        <div class="example-button-row">
+          <button matIconButton class="delete-icon" matTooltip="Eliminar la reservación" [matTooltipPosition]="'above'" (click)="openDeleteDialog(element)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 50, 100]"
+                aria-label="Seleccionar página"
+                >
+  </mat-paginator>
+
+  <button mat-flat-button color="primary" style="float: right;" [routerLink]="'new'" (click)="isShowForm = true">
+    <span>Nuevo</span>
+    <mat-icon>add</mat-icon>
+  </button>
+</div>

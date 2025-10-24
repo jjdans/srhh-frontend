@@ -1,0 +1,60 @@
+<mat-dialog-content>
+  <mat-toolbar><span>Tipo de habitación</span></mat-toolbar>
+    <form [formGroup]="form" (submit)="operate()" #frmRoomType="ngForm">
+      <div class="example-container">
+        <div [hidden]="true">
+          <mat-form-field>
+            <mat-label>ID</mat-label>
+            <input matInput placeholder="ID" formControlName="id">
+          </mat-form-field>
+        </div>
+
+        <mat-form-field>
+          <mat-label>Código</mat-label>
+          <input matInput placeholder="Código" formControlName="code">
+          @if (f['code'].errors?.['required'] && f['code'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['code'].errors?.['minlength'] && f['code'].touched){
+            <small class="invalid">La longitud mínima es 1</small>
+          }
+          @if (f['code'].errors?.['maxlength'] && f['code'].touched){
+            <small class="invalid">La longitud máxima es 5</small>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Nombre</mat-label>
+          <input matInput placeholder="Nombre" formControlName="name">
+          @if (f['name'].errors?.['required'] && f['name'].touched){
+            <small class="invalid">Obligatorio</small>
+          }
+          @if (f['name'].errors?.['minlength'] && f['name'].touched){
+            <small class="invalid">La longitud mínima es 1</small>
+          }
+          @if (f['name'].errors?.['maxlength'] && f['name'].touched){
+            <small class="invalid">La longitud máxima es 50</small>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Descripción</mat-label>
+          <textarea matInput placeholder="Escribir la descripción..." formControlName="description"></textarea>
+          @if (f['description'].errors?.['maxlength'] && f['description'].touched){
+            <small class="invalid">La longitud máxima es 150</small>
+          }
+        </mat-form-field>
+      </div>
+      <div class="example-button-row">
+        <button mat-flat-button style="margin-right: 8px;" type="submit" [disabled]="frmRoomType.invalid">
+          <span>OK</span>
+          <mat-icon>done</mat-icon>
+        </button>
+
+        <button mat-flat-button class="cancel-button" type="button" (click)="close()">
+          <span>Cancelar</span>
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </div>
+    </form>
+</mat-dialog-content>
